@@ -23,7 +23,7 @@ import {
 } from '@dnd-kit/sortable';
 import Task from './Task';
 
-const API_URL = 'http://localhost:8000/api/tasks';
+const API_URL = 'https://pupa-intern.onrender.com/api/tasks';
 
 const KanbanColumn = ({ id, title, count, tasks, color, user, onCardClick, onPlusClick, onDelete }) => {
     const { setNodeRef } = useDroppable({

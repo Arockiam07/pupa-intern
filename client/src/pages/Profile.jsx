@@ -180,7 +180,7 @@ const Profile = ({ user, onLogout, onUpdateUser }) => {
     const handleSave = async () => {
         setLoading(true);
         try {
-            const response = await fetch(`http://localhost:8000/api/user/${user.id}`, {
+            const response = await fetch(`https://pupa-intern.onrender.com/api/user/${user.id}`, {
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',
@@ -214,7 +214,7 @@ const Profile = ({ user, onLogout, onUpdateUser }) => {
     const handleDelete = async () => {
         if (window.confirm("Are you sure you want to delete your account? This action is permanent and cannot be undone.")) {
             try {
-                const response = await fetch(`http://localhost:8000/api/user/${user.id}`, {
+                const response = await fetch(`https://pupa-intern.onrender.com/api/user/${user.id}`, {
                     method: 'DELETE',
                 });
 

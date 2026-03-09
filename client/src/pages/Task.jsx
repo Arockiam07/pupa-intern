@@ -8,7 +8,7 @@ import TaskDetailModal from '../components/TaskDetailModal';
 import CreateTaskModal from '../components/CreateTaskModal';
 import TaskOverview from '../components/TaskOverview';
 
-const API_URL = 'http://localhost:8000/api/tasks';
+const API_URL = 'https://pupa-intern.onrender.com/api/tasks';
 
 const Task = ({ user }) => {
     const [searchQuery, setSearchQuery] = useState('');

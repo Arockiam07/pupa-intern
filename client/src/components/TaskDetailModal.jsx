@@ -40,7 +40,7 @@ const TaskDetailModal = ({ task, onClose, user, onUpdate }) => {
 
     const fetchUsers = async () => {
         try {
-            const res = await axios.get('http://localhost:8000/api/users');
+            const res = await axios.get('https://pupa-intern.onrender.com/api/users');
             setAllUsers(res.data);
         } catch (error) {
             console.error('Error fetching users:', error);
@@ -63,7 +63,7 @@ const TaskDetailModal = ({ task, onClose, user, onUpdate }) => {
         const newAssignees = [...currentAssignees.map(a => a._id || a), selectedUserForAssignment._id];
 
         try {
-            const res = await axios.put(`http://localhost:8000/api/tasks/${task._id || task.id}`, {
+            const res = await axios.put(`https://pupa-intern.onrender.com/api/tasks/${task._id || task.id}`, {
                 assignees: newAssignees,
                 updatedBy: user?.name,
                 userAvatar: user?.avatar || user?.profileImage
@@ -98,7 +98,7 @@ const TaskDetailModal = ({ task, onClose, user, onUpdate }) => {
     const handleAddComment = async () => {
         if (!newComment.trim()) return;
         try {
-            const res = await axios.post(`http://localhost:8000/api/tasks/${task._id || task.id}/comments`, {
+            const res = await axios.post(`https://pupa-intern.onrender.com/api/tasks/${task._id || task.id}/comments`, {
                 text: newComment,
                 user: user?.name,
                 userAvatar: user?.avatar || user?.profileImage
@@ -125,7 +125,7 @@ const TaskDetailModal = ({ task, onClose, user, onUpdate }) => {
         const updatedTags = [...currentTags, tagValue];
 
         try {
-            const res = await axios.put(`http://localhost:8000/api/tasks/${task._id || task.id}`, {
+            const res = await axios.put(`https://pupa-intern.onrender.com/api/tasks/${task._id || task.id}`, {
                 tags: updatedTags,
                 updatedBy: user?.name,
                 userAvatar: user?.avatar || user?.profileImage
@@ -145,7 +145,7 @@ const TaskDetailModal = ({ task, onClose, user, onUpdate }) => {
         const updatedTags = (task.tags || []).filter(t => t !== tagToRemove);
 
         try {
-            const res = await axios.put(`http://localhost:8000/api/tasks/${task._id || task.id}`, {
+            const res = await axios.put(`https://pupa-intern.onrender.com/api/tasks/${task._id || task.id}`, {
                 tags: updatedTags,
                 updatedBy: user?.name,
                 userAvatar: user?.avatar || user?.profileImage

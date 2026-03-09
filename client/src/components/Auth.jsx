@@ -36,7 +36,7 @@ const SlidingAuthForm = () => {
         const endpoint = isRegister ? '/api/register' : '/api/login';
 
         try {
-            const response = await fetch(`http://localhost:8000${endpoint}`, {
+            const response = await fetch(`https://pupa-intern.onrender.com${endpoint}`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(isRegister ? formData : { email: formData.email, password: formData.password })
